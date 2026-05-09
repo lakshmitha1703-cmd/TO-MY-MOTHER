@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Amma 💖</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(#ffe6ea, #fff);
+
+      /* FIX SCROLL ISSUE */
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* 🌸 FLOWERS + HEARTS (SOFT, BOTTOM → TOP) */
+    .flower, .heart {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      animation: rise linear;
+      z-index: 1;
+    }
+
+    .flower { font-size: 18px; }
+    .heart { font-size: 16px; }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    /* YOUR ORIGINAL CODE (UNCHANGED) */
+    .page {
+      display: none;
+      padding: 20px;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: #c94f7c;
+      font-size: 24px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: none;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .gift {
+      font-size: 80px;
+      margin-top: 10px;
+    }
+
+    .photo {
+      width: 90%;
+      max-width: 350px;
+      height: auto;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    .balloon {
+      font-size: 70px;
+      margin: 10px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    #result {
+      width: 100%;
+    }
+
+    #result img {
+      width: 80%;
+      max-width: 250px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🌸 FLOWERS SCRIPT (ONLY ADDITION) -->
+<script>
+function createDrop() {
+  let el = document.createElement("div");
+
+  let items = ["🌹","🌹","🌹","❤️","❤️","💖"];
+  let item = items[Math.floor(Math.random() * items.length)];
+
+  el.innerHTML = item;
+
+  el.className = (item === "🌹") ? "flower" : "heart";
+
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (14 + Math.random() * 10) + "px";
+  el.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+  document.body.appendChild(el);
+
+  setTimeout(() => {
+    el.remove();
+  }, 9000);
+}
+
+setInterval(createDrop, 300);
+</script>
+
+<!-- PAGE 1 (YOUR ORIGINAL) -->
+<div id="p1" class="page active">
+  <h1>🌸 A surprise made with love 🌸</h1>
+  <div class="gift">🎁</div>
+  <h2>💖 Mummy 💖</h2>
+  <p>🌷 Lakshmita made this especially for you 🌷</p>
+  <button onclick="nextPage('p2')">Open 💝</button>
+</div>
+
+<!-- PAGE 2 (YOUR ORIGINAL) -->
+<div id="p2" class="page">
+  <h1>🌸 Happy Mother's Day, Ma 💖</h1>
+  <p>May 2026</p>
+
+  <img src="photo1.jpg" class="photo">
+
+  <p>To the woman who is my entire world 💖</p>
+  <h2>Mummy</h2>
+  <p>Celebrated & endlessly loved 🌸</p>
+
+  <button onclick="nextPage('p3')">Next 🎈</button>
+</div>
+
+<!-- PAGE 3 (YOUR ORIGINAL) -->
+<div id="p3" class="page">
+  <h1>🎈 Pop the Balloons 🎈</h1>
+
+  <div class="balloon" onclick="pop(this,'Happy Mother’s Day, Ma 💖','photo1.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'I love you, Ma ❤️','photo2.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'You are my everything 🌍','photo3.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'Always stay happy 😊','photo4.jpg')">🎈</div>
+  <div class="balloon" onclick="pop(this,'Thank you for everything 💖','photo5.jpg')">🎈</div>
+
+  <div id="result"></div>
+
+  <button onclick="nextPage('p4')">Next 💌</button>
+</div>
+
+<!-- PAGE 4 (YOUR ORIGINAL - NOT CHANGED) -->
+<div id="p4" class="page">
+  <h1>💌 My Message</h1>
+
+  <p>
+    Maa 💖,<br><br>
+
+    I love you more than words can ever express.<br>
+    You are my everything, my strength, and my happiness.<br><br>
+
+    I am truly grateful for everything you have done for me.<br>
+    In every lifetime, I wish to have you as my mother.<br><br>
+
+    Thank you for always being there for me.<br><br>
+
+    Lakshmita loves you more than you can ever imagine.<br>
+    I am so lucky to have a mother like you 💕
+  </p>
+
+  <h3>💖 Made with love by Lakshmita 💖</h3>
+</div>
+
+<script>
+function nextPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  window.scrollTo(0,0);
+}
+
+function pop(el, msg, img) {
+  el.innerHTML = "💥";
+  document.getElementById("result").innerHTML =
+    "<h3>" + msg + "</h3>" +
+    "<img src='" + img + "'>";
+}
+</script>
+
+</body>
+</html>
